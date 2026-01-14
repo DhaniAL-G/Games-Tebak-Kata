@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Tebak Kata</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #1e1e2f, #2c2c54);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        color: #fff;
+    }
+
+    .game {
+        background: #111827;
+        padding: 25px;
+        border-radius: 15px;
+        width: 320px;
+        text-align: center;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+
+    h1 {
+        margin-bottom: 10px;
+    }
+
+    .word {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        margin: 20px 0;
+    }
+
+    .letter {
+        width: 40px;
+        height: 45px;
+        border-radius: 8px;
+        background: #1f2937;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+        font-weight: bold;
+    }
+
+    input {
+        width: 100%;
+        padding: 10px;
+        border-radius: 8px;
+        border: none;
+        outline: none;
+        font-size: 16px;
+        margin-bottom: 10px;
+    }
+
+    button {
+        width: 100%;
+        padding: 10px;
+        border-radius: 8px;
+        border: none;
+        background: #3b82f6;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #2563eb;
+    }
+
+    .info {
+        margin-top: 10px;
+        font-size: 14px;
+        opacity: 0.9;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="game">
+    <h1>🎯 Tebak Kata</h1>
+    <p>Masukkan 1 huruf</p>
+
+    <div class="word" id="word"></div>
+
+    <input type="text" id="guess" maxlength="1" autofocus>
+    <button onclick="check()">Tebak</button>
+
+    <div class="info" id="info"></div>
+</div>
+
+<script>
+const words = ["KOMPUTER", "INTERNET", "PROGRAM", "JARINGAN", "KEYBOARD"];
+let answer = words[Math.floor(Math.random() * words.length)];
+let guessed = [];
+let lives = 6;
+
+function renderWord() {
+    const wordDiv = document.getElementById("word");
+    wordDiv.innerHTML = "";
+    for (let char of answer) {
+        const span = document.createElement("div");
+        span.className = "letter";
+        span.textContent = guessed.includes(char) ? char : "";
+        wordDiv.appendChild(span);
+    }
+}
+
+function check() {
+    const input = document.getElementById("guess");
+    const letter = input.value.toUpperCase();
+    input.value = "";
+
+    if (!letter || guessed.includes(letter)) return;
+
+    guessed.push(letter);
+
+    if (!answer.includes(letter)) {
+        lives--;
+    }
+
+    renderWord();
+    updateInfo();
+    checkStatus();
+}
+
+function updateInfo() {
+    document.getElementById("info").textContent =
+        `Nyawa tersisa: ${lives}`;
+}
+
+function checkStatus() {
+    if (lives <= 0) {
+        alert("❌ Kamu kalah! Kata: " + answer);
+        location.reload();
+    }
+
+    if ([...answer].every(l => guessed.includes(l))) {
+        alert("🎉 Kamu menang!");
+        location.reload();
+    }
+}
+
+renderWord();
+updateInfo();
+</script>
+
+</body>
+</html>
